@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Appointly</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
+<div id="sidebarMount"></div>
+
+<div class="main-wrapper">
+    <div id="topbarMount" data-title="Analytics"></div>
+    <div id="liveRegion" aria-live="polite" class="visually-hidden"></div>
+
+    <main id="main-content" class="content px-3 px-lg-4 py-4">
+
+        <!-- KPI cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100">
+                    <div class="card-body">
+                        <div class="stat-icon icon-purple mb-3"><i class="bi bi-calendar-check"></i></div>
+                        <p class="stat-label mb-1">All Time</p>
+                        <p class="stat-value mb-0" id="kpiTotal">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100 accent-teal">
+                    <div class="card-body">
+                        <div class="stat-icon icon-teal mb-3"><i class="bi bi-clock-history"></i></div>
+                        <p class="stat-label mb-1">This Month</p>
+                        <p class="stat-value mb-0" id="kpiMonth">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100 accent-amber">
+                    <div class="card-body">
+                        <div class="stat-icon icon-amber mb-3"><i class="bi bi-people"></i></div>
+                        <p class="stat-label mb-1">Unique Clients</p>
+                        <p class="stat-value mb-0" id="kpiClients">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100">
+                    <div class="card-body">
+                        <div class="stat-icon icon-purple mb-3"><i class="bi bi-trophy"></i></div>
+                        <p class="stat-label mb-1">Top Service</p>
+                        <p class="stat-value mb-0" id="kpiTop" style="font-size:1rem;line-height:1.4">—</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="row g-4 mb-4">
+
+            <!-- Bookings over last 7 days (bar) -->
+            <div class="col-12 col-lg-8">
+                <div class="card appt-card h-100">
+                    <div class="card-header py-3 px-4">
+                        <h2 class="card-title-text mb-0">Bookings — Last 7 Days</h2>
+                        <p class="text-secondary small mb-0">Daily appointment count</p>
+                    </div>
+                    <div class="card-body px-4 py-3" style="position:relative;min-height:260px">
+                        <canvas id="barChart" role="img" aria-label="Bar chart showing daily bookings over the last 7 days"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- By service (donut) -->
+            <div class="col-12 col-lg-4">
+                <div class="card appt-card h-100">
+                    <div class="card-header py-3 px-4">
+                        <h2 class="card-title-text mb-0">By Service</h2>
+                        <p class="text-secondary small mb-0">Breakdown of service types</p>
+                    </div>
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center px-4 py-3" style="min-height:260px">
+                        <div style="max-width:220px;width:100%">
+                            <canvas id="donutChart" role="img" aria-label="Donut chart showing appointments by service type"></canvas>
+                        </div>
+                        <div id="donutLegend" class="mt-3 w-100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments by day of week -->
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <div class="card appt-card h-100">
+                    <div class="card-header py-3 px-4">
+                        <h2 class="card-title-text mb-0">Popular Days</h2>
+                        <p class="text-secondary small mb-0">Which days clients prefer</p>
+                    </div>
+                    <div class="card-body px-4 py-3" style="min-height:220px">
+                        <canvas id="dayChart" role="img" aria-label="Bar chart showing bookings by day of week"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent activity list -->
+            <div class="col-12 col-lg-6">
+                <div class="card appt-card h-100">
+                    <div class="card-header py-3 px-4">
+                        <h2 class="card-title-text mb-0">Recent Activity</h2>
+                        <p class="text-secondary small mb-0">Last 5 bookings</p>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-unstyled mb-0" id="recentList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- No data state -->
+        <div id="noDataState" class="text-center py-5 d-none">
+            <div class="empty-icon mx-auto mb-3"><i class="bi bi-bar-chart"></i></div>
+            <h3 class="h6 fw-semibold">No data yet</h3>
+            <p class="text-secondary small mb-3">Book some appointments to see analytics.</p>
+            <a href="index.html" class="btn btn-primary btn-sm"><i class="bi bi-calendar-plus me-1"></i>Book Appointment</a>
+        </div>
+
+    </main>
+    <footer class="text-center text-secondary py-3 small border-top border-subtle mt-auto">&copy; 2025 Appointly</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+'use strict';
+
+const ACCENT   = '#7c6af7';
+const TEAL     = '#56d3a0';
+const AMBER    = '#fbbf24';
+const RED      = '#f87171';
+const BLUE     = '#60a5fa';
+const SVC_COLORS = { 'Consultation': ACCENT, 'Tech Support': TEAL, 'Design Review': AMBER };
+
+Chart.defaults.color          = '#6b7094';
+Chart.defaults.font.family    = "'Plus Jakarta Sans', sans-serif";
+Chart.defaults.font.size      = 12;
+Chart.defaults.borderColor    = 'rgba(255,255,255,0.06)';
+
+const load = async () => {
+    const res   = await fetch('/api/appointments');
+    if (res.status === 401) { window.location.replace('login.html'); return; }
+    const appts = await res.json();
+
+    if (!appts.length) {
+        document.getElementById('noDataState').classList.remove('d-none');
+        ['barChart','donutChart','dayChart'].forEach(id => {
+            document.getElementById(id).closest('.card').style.opacity = '.4';
+        });
+        return;
+    }
+
+    // ── KPIs ──────────────────────────────────────────────────────────
+    const now       = new Date();
+    const thisMonth = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const clients   = new Set(appts.map(a => a.name));
+
+    const svcCount = {};
+    appts.forEach(a => { svcCount[a.service] = (svcCount[a.service] || 0) + 1; });
+    const topSvc = Object.entries(svcCount).sort((a,b)=>b[1]-a[1])[0];
+
+    document.getElementById('kpiTotal').textContent   = appts.length;
+    document.getElementById('kpiMonth').textContent   = appts.filter(a => a.date.startsWith(thisMonth)).length;
+    document.getElementById('kpiClients').textContent = clients.size;
+    document.getElementById('kpiTop').textContent     = topSvc ? topSvc[0] : '—';
+
+    // ── Bar chart: last 7 days ─────────────────────────────────────────
+    const days7 = [...Array(7)].map((_, i) => {
+        const d = new Date(); d.setDate(d.getDate() - (6-i));
+        return d.toISOString().split('T')[0];
+    });
+    const bar7 = days7.map(d => appts.filter(a => a.date === d).length);
+    const labels7 = days7.map(d => new Date(d+'T00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}));
+
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: labels7,
+            datasets: [{
+                label: 'Appointments',
+                data: bar7,
+                backgroundColor: ACCENT + '99',
+                borderColor: ACCENT,
+                borderWidth: 1,
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+
+    const svcLabels = Object.keys(svcCount);
+    const svcVals   = svcLabels.map(k => svcCount[k]);
+    const svcBg     = svcLabels.map(k => (SVC_COLORS[k] || BLUE) + 'bb');
+    const svcBorder = svcLabels.map(k => SVC_COLORS[k] || BLUE);
+
+    new Chart(document.getElementById('donutChart'), {
+        type: 'doughnut',
+        data: {
+            labels: svcLabels,
+            datasets: [{ data: svcVals, backgroundColor: svcBg, borderColor: svcBorder, borderWidth: 2, hoverOffset: 6 }]
+        },
+        options: {
+            responsive: true,
+            cutout: '68%',
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Custom legend
+    document.getElementById('donutLegend').innerHTML = svcLabels.map((l,i) =>
+        `<div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="d-flex align-items-center gap-2 small">
+                <span style="width:10px;height:10px;border-radius:50%;background:${svcBorder[i]};display:inline-block"></span>
+                ${l}
+            </span>
+            <span class="small fw-semibold">${svcVals[i]}</span>
+        </div>`
+    ).join('');
+
+
+    const DOW_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const dowCount   = [0,0,0,0,0,0,0];
+    appts.forEach(a => { dowCount[new Date(a.date+'T00:00').getDay()]++; });
+
+    new Chart(document.getElementById('dayChart'), {
+        type: 'bar',
+        data: {
+            labels: DOW_LABELS,
+            datasets: [{
+                label: 'Bookings',
+                data: dowCount,
+                backgroundColor: TEAL + '88',
+                borderColor: TEAL,
+                borderWidth: 1,
+                borderRadius: 4,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    
+    const SVC_CLS = { 'Consultation':'svc-Consultation','Tech Support':'svc-TechSupport','Design Review':'svc-DesignReview' };
+    const recent = [...appts].sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);
+    const PALETTES = [['rgba(124,106,247,.2)','#a89df9'],['rgba(86,211,160,.15)','#56d3a0'],['rgba(245,158,11,.15)','#fbbf24'],['rgba(239,68,68,.12)','#f87171'],['rgba(59,130,246,.15)','#60a5fa']];
+
+    document.getElementById('recentList').innerHTML = recent.map(a => {
+        const [bg,tx] = PALETTES[(a.name.charCodeAt(0)||0) % PALETTES.length];
+        const init    = a.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+        const dateStr = new Date(a.date+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+        return `<li class="d-flex align-items-center gap-3 px-4 py-3 border-bottom border-subtle">
+            <div class="client-avatar flex-shrink-0" style="background:${bg};color:${tx}">${init}</div>
+            <div class="flex-grow-1 overflow-hidden">
+                <div class="fw-semibold small text-truncate">${a.name}</div>
+                <div class="text-secondary" style="font-size:11px">${dateStr} · ${a.time}</div>
+            </div>
+            <span class="svc-badge ${SVC_CLS[a.service]||''} flex-shrink-0">${a.service}</span>
+        </li>`;
+    }).join('');
+};
+
+load();
+</script>
+</body>
+</html>

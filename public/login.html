@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your Appointly account">
+    <title>Login — Appointly</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page d-flex align-items-center justify-content-center min-vh-100 py-4">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <!-- Logo -->
+                <div class="text-center mb-4">
+                    <div class="auth-logo mx-auto mb-2" aria-hidden="true">📅</div>
+                    <h1 class="auth-brand">Appointly</h1>
+                    <p class="text-secondary small">Sign in to your account</p>
+                </div>
+
+                <!-- Error alert (server errors) -->
+                <div id="serverError" class="alert alert-danger d-none d-flex align-items-center gap-2" role="alert" aria-live="assertive">
+                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                    <span id="serverErrorMsg"></span>
+                </div>
+
+                <!-- Login card -->
+                <div class="card auth-card">
+                    <div class="card-body p-4 p-sm-5">
+
+                        <form id="loginForm" novalidate aria-label="Login form">
+
+                            <!-- Username -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="user">
+                                    Username <span class="text-danger" aria-label="required">*</span>
+                                </label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="user"
+                                        name="username"
+                                        placeholder="Enter your username"
+                                        autocomplete="username"
+                                        aria-required="true"
+                                        aria-describedby="userFeedback"
+                                        autofocus>
+                                    <div id="userFeedback" class="invalid-feedback" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label fw-semibold mb-0" for="pass">
+                                        Password <span class="text-danger" aria-label="required">*</span>
+                                    </label>
+                                </div>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="bi bi-lock"></i>
+                                    </span>
+                                    <input
+                                        type="password"
+                                        class="form-control"
+                                        id="pass"
+                                        name="password"
+                                        placeholder="Enter your password"
+                                        autocomplete="current-password"
+                                        aria-required="true"
+                                        aria-describedby="passFeedback">
+                                    <button type="button" class="btn btn-outline-secondary toggle-pw" aria-label="Toggle password visibility" data-target="pass">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <div id="passFeedback" class="invalid-feedback" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg d-flex align-items-center justify-content-center gap-2" id="loginBtn">
+                                    <span id="loginLabel">Enter Dashboard</span>
+                                    <span id="loginSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-label="Signing in…"></span>
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+                <p class="text-center mt-3 small text-secondary">
+                    No account?
+                    <a href="signup.html" class="fw-semibold text-decoration-none">Create one free</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

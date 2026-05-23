@@ -1,0 +1,550 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Appointly — Custom CSS3 stylesheet
+   Extends Bootstrap 5.3 dark theme with custom design tokens
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties (Design Tokens) ────────────────────────── */
+[data-bs-theme="dark"] {
+    /* Backgrounds */
+    --appt-bg:        #0b0d14;
+    --appt-surface:   #12151f;
+    --appt-surface2:  #191d2b;
+
+    /* Borders */
+    --appt-border:    rgba(255, 255, 255, 0.07);
+    --appt-border2:   rgba(255, 255, 255, 0.12);
+
+    /* Typography */
+    --appt-text:      #dde1f0;
+    --appt-muted:     #6b7094;
+    --appt-dim:       #3d4260;
+
+    /* Accent palette */
+    --appt-accent:     #7c6af7;
+    --appt-accent-lt:  rgba(124, 106, 247, 0.15);
+    --appt-teal:       #56d3a0;
+    --appt-teal-lt:    rgba(86, 211, 160, 0.12);
+    --appt-amber:      #fbbf24;
+    --appt-amber-lt:   rgba(245, 158, 11, 0.12);
+
+    /* Layout */
+    --sidebar-width:  250px;
+    --topbar-height:  64px;
+    --radius-card:    14px;
+    --radius-sm:      8px;
+
+    /* Bootstrap overrides for dark theme */
+    --bs-body-bg:               var(--appt-bg);
+    --bs-body-color:            var(--appt-text);
+    --bs-border-color-translucent: var(--appt-border);
+    --bs-card-bg:               var(--appt-surface);
+    --bs-card-border-color:     var(--appt-border);
+    --bs-table-bg:              transparent;
+    --bs-table-hover-bg:        var(--appt-surface2);
+    --bs-input-bg:              var(--appt-surface2);
+    --bs-form-select-bg:        var(--appt-surface2);
+}
+
+/* ── Base ────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--appt-bg);
+    color: var(--appt-text);
+    min-height: 100vh;
+}
+
+/* Better focus ring using accent color */
+:focus-visible {
+    outline: 2px solid var(--appt-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* ── Typography ──────────────────────────────────────────────────────── */
+.logo-text,
+.auth-brand,
+.topbar-title,
+.card-title-text {
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.logo-text       { font-size: 1.15rem; font-weight: 500; color: var(--appt-text); }
+.auth-brand      { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.5px; }
+.topbar-title    { font-size: 1.2rem;  font-weight: 300; color: var(--appt-text); }
+.topbar-title em { font-style: italic; color: var(--appt-accent); }
+.card-title-text { font-size: 0.95rem; font-weight: 500; color: var(--appt-text); letter-spacing: -0.2px; }
+.nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--appt-dim);
+    margin-bottom: 4px;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar             { width: 5px; height: 5px; }
+::-webkit-scrollbar-track       { background: transparent; }
+::-webkit-scrollbar-thumb       { background: var(--appt-dim); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--appt-muted); }
+
+/* ── Layout: Sidebar + Main ──────────────────────────────────────────── */
+.appt-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--appt-surface);
+    border-right: 1px solid var(--appt-border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 200;
+    overflow-y: auto;
+}
+
+/* Offcanvas (mobile) uses same sidebar styles */
+.offcanvas.appt-sidebar {
+    background-color: var(--appt-surface);
+    border-right: 1px solid var(--appt-border);
+}
+
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 991.98px) {
+    .main-wrapper { margin-left: 0; }
+}
+
+/* ── Topbar ──────────────────────────────────────────────────────────── */
+.topbar {
+    height: var(--topbar-height);
+    background-color: var(--appt-bg);
+    border-bottom: 1px solid var(--appt-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.date-chip {
+    font-size: 12px;
+    color: var(--appt-muted);
+    background: var(--appt-surface);
+    border: 1px solid var(--appt-border2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* ── Logo mark ───────────────────────────────────────────────────────── */
+.logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--appt-accent);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* ── Sidebar navigation ──────────────────────────────────────────────── */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--appt-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    margin-bottom: 2px;
+}
+.sidebar-link i { font-size: 16px; }
+.sidebar-link:hover     { background: var(--appt-surface2); color: var(--appt-text); }
+.sidebar-link.active    { background: var(--appt-accent-lt); color: #a89df9; }
+.sidebar-link.active i  { color: var(--appt-accent); }
+
+/* ── User avatar ─────────────────────────────────────────────────────── */
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--appt-accent), #a78bfa);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* ── Content area ────────────────────────────────────────────────────── */
+.content { flex: 1; }
+
+/* ── Stat cards ──────────────────────────────────────────────────────── */
+.stat-card {
+    background-color: var(--appt-surface);
+    border: 1px solid var(--appt-border) !important;
+    border-radius: var(--radius-card) !important;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    animation: fadeUp 0.4s ease both;
+}
+.stat-card:hover { border-color: var(--appt-border2) !important; transform: translateY(-2px); }
+
+/* Coloured top-border accent */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+.stat-card:nth-child(1)::before  { background: var(--appt-accent); }
+.stat-card.accent-teal::before   { background: var(--appt-teal); }
+.stat-card.accent-amber::before  { background: var(--appt-amber); }
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+.icon-purple { background: var(--appt-accent-lt); color: var(--appt-accent); }
+.icon-teal   { background: var(--appt-teal-lt);   color: var(--appt-teal);   }
+.icon-amber  { background: var(--appt-amber-lt);  color: var(--appt-amber);  }
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--appt-muted);
+}
+.stat-value {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--appt-text);
+    line-height: 1;
+}
+
+/* ── Appointment card shell ──────────────────────────────────────────── */
+.appt-card {
+    background-color: var(--appt-surface) !important;
+    border: 1px solid var(--appt-border) !important;
+    border-radius: var(--radius-card) !important;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease 0.1s both;
+}
+.appt-card .card-header {
+    background-color: var(--appt-surface);
+    border-bottom: 1px solid var(--appt-border);
+}
+
+/* ── Bootstrap form overrides for dark theme ─────────────────────────── */
+.form-control,
+.form-select {
+    background-color: var(--appt-surface2);
+    border-color: var(--appt-border2);
+    color: var(--appt-text);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--appt-surface2);
+    border-color: var(--appt-accent);
+    box-shadow: 0 0 0 3px rgba(124, 106, 247, 0.18);
+    color: var(--appt-text);
+}
+.form-control::placeholder { color: var(--appt-dim); }
+.form-control.is-valid,
+.form-select.is-valid       { border-color: var(--appt-teal); }
+.form-control.is-invalid,
+.form-select.is-invalid     { border-color: #f87171; }
+
+.form-label { font-size: 12.5px; color: var(--appt-text); }
+.form-text  { font-size: 11px; color: var(--appt-muted); }
+
+.valid-feedback   { font-size: 11.5px; color: var(--appt-teal); }
+.invalid-feedback { font-size: 11.5px; color: #f87171; }
+
+/* Input group icons */
+.input-group-text {
+    background-color: var(--appt-surface2);
+    border-color: var(--appt-border2);
+    color: var(--appt-muted);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn-primary {
+    background-color: var(--appt-accent);
+    border-color: var(--appt-accent);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover  { background-color: var(--appt-accent); border-color: var(--appt-accent); opacity: 0.88; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary.btn-warning-mode {
+    background-color: #d97706;
+    border-color: #d97706;
+}
+.btn-outline-secondary {
+    border-color: var(--appt-border2);
+    color: var(--appt-muted);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+.btn-outline-secondary:hover { color: var(--appt-text); background: var(--appt-surface2); border-color: var(--appt-border2); }
+
+/* ── Table styles ────────────────────────────────────────────────────── */
+.table {
+    --bs-table-hover-bg: var(--appt-surface2);
+    color: var(--appt-text);
+    margin-bottom: 0;
+}
+.table thead th {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--appt-muted);
+    border-bottom: 1px solid var(--appt-border);
+    background: var(--appt-surface);
+    padding: 13px 16px;
+}
+.table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--appt-border);
+    vertical-align: middle;
+    font-size: 13.5px;
+}
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr { transition: background 0.15s; }
+
+/* Client cell with avatar */
+.client-cell { display: flex; align-items: center; gap: 10px; }
+.client-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.client-name { font-size: 13.5px; font-weight: 600; color: var(--appt-text); }
+.client-id   { font-size: 11px; color: var(--appt-muted); }
+
+/* Service badges */
+.svc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.svc-Consultation  { background: var(--appt-accent-lt); color: #a89df9; }
+.svc-TechSupport   { background: var(--appt-teal-lt);   color: var(--appt-teal); }
+.svc-DesignReview  { background: var(--appt-amber-lt);  color: var(--appt-amber); }
+
+/* Icon action buttons */
+.icon-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid var(--appt-border2);
+    border-radius: 7px;
+    color: var(--appt-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.15s;
+    padding: 0;
+}
+.icon-btn.edit:hover   { background: var(--appt-accent-lt); border-color: rgba(124,106,247,.35); color: var(--appt-accent); }
+.icon-btn.delete:hover { background: rgba(239,68,68,.1);    border-color: rgba(239,68,68,.3);    color: #f87171; }
+
+/* Count badge */
+.appt-badge {
+    background: var(--appt-accent-lt);
+    color: #a89df9;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(124, 106, 247, 0.25);
+}
+
+/* Date/time cell */
+.dt-date { font-size: 13px; color: var(--appt-text); }
+.dt-time { font-size: 11px; color: var(--appt-muted); margin-top: 2px; }
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+.empty-state { display: block; }
+.empty-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--appt-surface2);
+    border: 1px solid var(--appt-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--appt-dim);
+}
+
+/* ── Toast notifications ─────────────────────────────────────────────── */
+.appt-toast {
+    background-color: var(--appt-surface2);
+    border: 1px solid var(--appt-border2);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    min-width: 260px;
+    color: var(--appt-text);
+}
+.appt-toast.toast-success { border-left: 3px solid var(--appt-teal); }
+.appt-toast.toast-danger  { border-left: 3px solid #f87171; }
+.appt-toast .toast-body   { font-size: 13px; padding: 10px 14px; }
+
+/* ── Auth pages ──────────────────────────────────────────────────────── */
+.auth-page {
+    background: radial-gradient(ellipse at top left, #1a1c2e 0%, var(--appt-bg) 60%);
+}
+.auth-logo {
+    width: 52px;
+    height: 52px;
+    background: var(--appt-accent);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+.auth-card {
+    background-color: var(--appt-surface) !important;
+    border: 1px solid var(--appt-border2) !important;
+    border-radius: var(--radius-card) !important;
+    animation: fadeUp 0.4s ease both;
+}
+
+/* Password toggle button */
+.toggle-pw {
+    border-color: var(--appt-border2);
+    color: var(--appt-muted);
+    padding: 0 10px;
+}
+.toggle-pw:hover { color: var(--appt-text); }
+
+/* ── Password strength bar ───────────────────────────────────────────── */
+.strength-bar-track {
+    height: 4px;
+    background: var(--appt-surface2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+.strength-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+    width: 0%;
+}
+
+/* ── Search input ────────────────────────────────────────────────────── */
+#searchInput:focus { border-color: var(--appt-accent); box-shadow: none; }
+
+/* ── Edit mode banner ────────────────────────────────────────────────── */
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: var(--appt-amber);
+    font-size: 13px;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger stat cards */
+.stats-row .stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stats-row .stat-card:nth-child(2) { animation-delay: 0.10s; }
+.stats-row .stat-card:nth-child(3) { animation-delay: 0.15s; }
+
+/* Table row entry */
+#appointmentTbody tr {
+    animation: fadeUp 0.25s ease both;
+}
+
+/* ── Responsive overrides ────────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+    /* Stack form above table on smaller screens */
+    .main-wrapper { margin-left: 0; }
+}
+
+@media (max-width: 575.98px) {
+    .content { padding: 1rem !important; }
+    .topbar  { padding: 0 1rem !important; }
+    .stat-value { font-size: 1.6rem; }
+    .table thead th,
+    .table td { padding: 10px 12px; }
+    /* Hide less important columns on tiny screens */
+    .table .col-id  { display: none; }
+}
+
+/* ── Touch targets (WCAG 2.5.5): min 44×44 px ───────────────────────── */
+.btn, .icon-btn, .sidebar-link, .toggle-pw {
+    min-height: 44px;
+}
+.icon-btn { min-height: 34px; min-width: 34px; } /* compact but still accessible */
+
+/* ── Utility: visually hidden but focusable (skip link) ─────────────── */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 9999;
+    background: var(--appt-accent);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ── Bootstrap badge override ────────────────────────────────────────── */
+.badge { font-weight: 600; }
+
+/* ── Checkbox & form-check override ─────────────────────────────────── */
+.form-check-input:checked {
+    background-color: var(--appt-accent);
+    border-color: var(--appt-accent);
+}
+.form-check-input:focus { box-shadow: 0 0 0 3px rgba(124,106,247,.18); }

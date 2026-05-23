@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients — Appointly</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
+<div id="sidebarMount"></div>
+
+<div class="main-wrapper">
+    <div id="topbarMount" data-title="Clients"></div>
+    <div id="liveRegion" aria-live="polite" class="visually-hidden"></div>
+    <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3" style="z-index:9999"></div>
+
+    <main id="main-content" class="content px-3 px-lg-4 py-4">
+
+        <!-- Stats -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100">
+                    <div class="card-body">
+                        <div class="stat-icon icon-purple mb-3"><i class="bi bi-people-fill"></i></div>
+                        <p class="stat-label mb-1">Total Clients</p>
+                        <p class="stat-value mb-0" id="statClients">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100 accent-teal">
+                    <div class="card-body">
+                        <div class="stat-icon icon-teal mb-3"><i class="bi bi-calendar-check"></i></div>
+                        <p class="stat-label mb-1">Total Bookings</p>
+                        <p class="stat-value mb-0" id="statBookings">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100 accent-amber">
+                    <div class="card-body">
+                        <div class="stat-icon icon-amber mb-3"><i class="bi bi-arrow-repeat"></i></div>
+                        <p class="stat-label mb-1">Returning</p>
+                        <p class="stat-value mb-0" id="statReturning">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card card border-0 h-100">
+                    <div class="card-body">
+                        <div class="stat-icon icon-purple mb-3"><i class="bi bi-calculator"></i></div>
+                        <p class="stat-label mb-1">Avg / Client</p>
+                        <p class="stat-value mb-0" id="statAvg">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clients table -->
+        <section class="card appt-card" aria-labelledby="clientsHeading">
+            <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <div>
+                    <h2 class="card-title-text mb-0" id="clientsHeading">All Clients</h2>
+                    <p class="text-secondary small mb-0">Grouped from your appointment history</p>
+                </div>
+                <span class="appt-badge" id="clientCount" aria-live="polite">0 Clients</span>
+            </div>
+            <div class="px-4 py-2 border-bottom border-subtle">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-transparent border-secondary">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="search" class="form-control bg-transparent border-secondary"
+                           id="clientSearch" placeholder="Search by name…" aria-label="Search clients">
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="clientsTable" aria-label="Clients">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="px-4">Client</th>
+                            <th scope="col">Bookings</th>
+                            <th scope="col">Services</th>
+                            <th scope="col">Last Appointment</th>
+                            <th scope="col" class="text-end px-4">History</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTbody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state text-center py-5 px-4" hidden>
+                <div class="empty-icon mx-auto mb-3"><i class="bi bi-people"></i></div>
+                <h3 class="h6 fw-semibold">No clients yet</h3>
+                <p class="text-secondary small mb-3">Book your first appointment to see clients here.</p>
+                <a href="index.html" class="btn btn-primary btn-sm"><i class="bi bi-calendar-plus me-1"></i>Book Appointment</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Client History Modal -->
+    <div class="modal fade" id="clientModal" tabindex="-1" aria-labelledby="clientModalLabel" aria-modal="true" role="dialog">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content" style="background:var(--appt-surface);border:1px solid var(--appt-border2)">
+                <div class="modal-header border-bottom border-subtle">
+                    <h3 class="modal-title card-title-text fs-6" id="clientModalLabel">Client History</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="clientModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-secondary py-3 small border-top border-subtle mt-auto">&copy; 2025 Appointly</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+'use strict';
+const PALETTES = [['rgba(124,106,247,.2)','#a89df9'],['rgba(86,211,160,.15)','#56d3a0'],['rgba(245,158,11,.15)','#fbbf24'],['rgba(239,68,68,.12)','#f87171'],['rgba(59,130,246,.15)','#60a5fa']];
+const palette  = (n) => PALETTES[(n.charCodeAt(0)||0) % PALETTES.length];
+const SVC = { 'Consultation':'svc-Consultation','Tech Support':'svc-TechSupport','Design Review':'svc-DesignReview' };
+
+let allClients = [];
+
+const load = async () => {
+    const res  = await fetch('/api/appointments');
+    if (res.status === 401) { window.location.replace('login.html'); return; }
+    const appts = await res.json();
+
+    const map = {};
+    appts.forEach(a => {
+        if (!map[a.name]) map[a.name] = { name: a.name, appointments: [] };
+        map[a.name].appointments.push(a);
+    });
+    allClients = Object.values(map).sort((a,b) => a.name.localeCompare(b.name));
+    render(allClients);
+
+    document.getElementById('statClients').textContent   = allClients.length;
+    document.getElementById('statBookings').textContent  = appts.length;
+    document.getElementById('statReturning').textContent = allClients.filter(c => c.appointments.length > 1).length;
+    document.getElementById('statAvg').textContent       = allClients.length ? (appts.length / allClients.length).toFixed(1) : 0;
+};
+
+const render = (clients) => {
+    const tbody = document.getElementById('clientsTbody');
+    const badge = document.getElementById('clientCount');
+    document.getElementById('emptyState').hidden = allClients.length > 0;
+    badge.textContent = `${clients.length} Client${clients.length!==1?'s':''}`;
+    tbody.innerHTML = '';
+
+    if (!clients.length) {
+        if (allClients.length) tbody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">No clients match your search.</td></tr>';
+        return;
+    }
+
+    clients.forEach((c, i) => {
+        const [bg,tx] = palette(c.name);
+        const init    = c.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+        const svcs    = [...new Set(c.appointments.map(a=>a.service))];
+        const last    = [...c.appointments].sort((a,b)=>b.date.localeCompare(a.date))[0];
+        const lastStr = new Date(last.date+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+        const safe    = c.name.replace(/'/g,"\\'");
+
+        const tr = document.createElement('tr');
+        tr.style.animationDelay = `${i*0.04}s`;
+        tr.innerHTML = `
+            <td class="px-4">
+                <div class="client-cell">
+                    <div class="client-avatar" style="background:${bg};color:${tx}">${init}</div>
+                    <div><div class="client-name">${c.name}</div><div class="client-id">${c.appointments.length} appt${c.appointments.length!==1?'s':''}</div></div>
+                </div>
+            </td>
+            <td>
+                <span class="fw-semibold">${c.appointments.length}</span>
+                ${c.appointments.length>1?'<span class="badge ms-2" style="background:rgba(86,211,160,.15);color:#56d3a0;font-size:10px">Returning</span>':''}
+            </td>
+            <td>${svcs.map(s=>`<span class="svc-badge ${SVC[s]||''} me-1">${s}</span>`).join('')}</td>
+            <td class="text-secondary small">${lastStr}</td>
+            <td class="text-end px-4">
+                <button class="btn btn-outline-secondary btn-sm" onclick="showModal('${safe}')">
+                    <i class="bi bi-eye me-1"></i>View
+                </button>
+            </td>`;
+        tbody.appendChild(tr);
+    });
+};
+
+document.getElementById('clientSearch').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    render(q ? allClients.filter(c => c.name.toLowerCase().includes(q)) : allClients);
+});
+
+window.showModal = (name) => {
+    const c = allClients.find(x => x.name === name);
+    if (!c) return;
+    const [bg,tx] = palette(c.name);
+    const init = c.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const rows = [...c.appointments].sort((a,b)=>b.date.localeCompare(a.date)).map(a => {
+        const d = new Date(a.date+'T00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+        return `<tr><td>${d}</td><td>${a.time}</td><td><span class="svc-badge ${SVC[a.service]||''}">${a.service}</span></td></tr>`;
+    }).join('');
+
+    document.getElementById('clientModalBody').innerHTML = `
+        <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-subtle">
+            <div class="client-avatar" style="background:${bg};color:${tx};width:48px;height:48px;font-size:16px;border-radius:12px">${init}</div>
+            <div><h4 class="mb-0 fw-semibold">${c.name}</h4><p class="text-secondary small mb-0">${c.appointments.length} appointment${c.appointments.length!==1?'s':''}</p></div>
+        </div>
+        <p class="small fw-semibold text-secondary text-uppercase mb-3" style="letter-spacing:1px">Appointment History</p>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Service</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>`;
+    document.getElementById('clientModalLabel').textContent = `${c.name} — History`;
+    new bootstrap.Modal(document.getElementById('clientModal')).show();
+};
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Appointly – The smart way to manage your appointments.">
+    <title>Appointly Smart Appointment Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg:       #0b0d14;
+            --surface:  #12151f;
+            --surface2: #191d2b;
+            --border:   rgba(255,255,255,0.07);
+            --border2:  rgba(255,255,255,0.13);
+            --text:     #dde1f0;
+            --muted:    #6b7094;
+            --accent:   #7c6af7;
+            --teal:     #56d3a0;
+            --amber:    #fbbf24;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* ── Navbar ── */
+        .land-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px 5%;
+            background: rgba(11,13,20,0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            transition: padding .3s;
+        }
+        .nav-brand {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo {
+            width: 34px; height: 34px;
+            background: var(--accent); border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px;
+        }
+        .nav-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem; font-weight: 500; color: var(--text);
+        }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border2);
+            color: var(--muted);
+            padding: 8px 20px; border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px; font-weight: 500;
+            text-decoration: none;
+            transition: all .2s;
+            cursor: pointer;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,.25); background: var(--surface2); }
+        .btn-accent {
+            background: var(--accent); border: none; color: #fff;
+            padding: 8px 22px; border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px; font-weight: 600;
+            text-decoration: none; transition: opacity .2s;
+            cursor: pointer;
+        }
+        .btn-accent:hover { opacity: .88; color: #fff; }
+        .btn-accent-lg {
+            padding: 14px 36px; font-size: 15px; border-radius: 10px;
+        }
+        .btn-ghost-lg {
+            padding: 14px 32px; font-size: 15px; border-radius: 10px;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(124,106,247,.18) 0%, transparent 70%);
+            top: 10%; left: 50%; transform: translateX(-50%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(86,211,160,.08) 0%, transparent 70%);
+            bottom: 0; right: 5%;
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(124,106,247,.12);
+            border: 1px solid rgba(124,106,247,.3);
+            color: #a89df9; border-radius: 20px;
+            padding: 6px 16px; font-size: 12.5px; font-weight: 600;
+            margin-bottom: 28px;
+        }
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 500; line-height: 1.12;
+            color: var(--text); margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero-title em { font-style: italic; color: var(--accent); }
+        .hero-sub {
+            font-size: clamp(15px, 2.2vw, 18px);
+            color: var(--muted); line-height: 1.7;
+            max-width: 560px; margin: 0 auto 40px;
+        }
+        .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        /* ── Stats strip ── */
+        .stats-strip {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 36px 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+        .strip-val {
+            font-family: 'Fraunces', serif;
+            font-size: 2.4rem; font-weight: 300; color: var(--text);
+            line-height: 1;
+        }
+        .strip-label { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: .8px; }
+
+        /* ── Section base ── */
+        .section { padding: 96px 5%; }
+        .section-label {
+            font-size: 11px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 500; line-height: 1.2; letter-spacing: -.5px;
+            color: var(--text); margin-bottom: 16px;
+        }
+        .section-sub { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 520px; }
+
+        /* ── Features ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px; margin-top: 56px;
+        }
+        .feat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 28px;
+            transition: border-color .2s, transform .2s;
+        }
+        .feat-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+        .feat-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; margin-bottom: 18px;
+        }
+        .fi-purple { background: rgba(124,106,247,.15); color: var(--accent); }
+        .fi-teal   { background: rgba(86,211,160,.12);  color: var(--teal); }
+        .fi-amber  { background: rgba(245,158,11,.12);  color: var(--amber); }
+        .fi-blue   { background: rgba(59,130,246,.12);  color: #60a5fa; }
+        .fi-red    { background: rgba(239,68,68,.1);    color: #f87171; }
+        .fi-green  { background: rgba(34,197,94,.1);    color: #4ade80; }
+        .feat-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+        .feat-desc  { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+        /* ── How it works ── */
+        .steps { margin-top: 56px; display: flex; flex-direction: column; gap: 0; }
+        .step {
+            display: grid; grid-template-columns: 56px 1fr; gap: 24px;
+            padding: 28px 0; border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: var(--accent); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 15px; flex-shrink: 0;
+        }
+        .step-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+        .step-desc  { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+        /* ── Preview card ── */
+        .preview-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,.5);
+        }
+        .preview-bar {
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .preview-body { padding: 28px; }
+        .preview-stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+        .p-stat {
+            background: var(--surface2); border: 1px solid var(--border);
+            border-radius: 10px; padding: 14px;
+        }
+        .p-stat-top { width: 28px; height: 28px; border-radius: 8px; margin-bottom: 10px; }
+        .p-stat-val { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 300; }
+        .p-stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+        .p-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+        .p-avatar { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; }
+        .p-name { font-size: 12.5px; font-weight: 600; }
+        .p-meta { font-size: 11px; color: var(--muted); }
+        .p-badge { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 12px; margin-left: auto; white-space: nowrap; }
+
+        /* ── CTA section ── */
+        .cta-section {
+            text-align: center; padding: 96px 5%;
+            background: linear-gradient(135deg, rgba(124,106,247,.08) 0%, transparent 60%);
+            border-top: 1px solid var(--border);
+        }
+        .cta-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 500; letter-spacing: -.5px;
+            color: var(--text); margin-bottom: 16px;
+        }
+        .cta-sub { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+
+        /* ── Footer ── */
+        .land-footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 5%;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px;
+        }
+        .footer-copy { font-size: 13px; color: var(--muted); }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+        .footer-links a:hover { color: var(--text); }
+
+        /* ── Animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: none; }
+        }
+        .fade-up { animation: fadeUp .6s ease both; }
+        .fade-up-1 { animation-delay: .1s; }
+        .fade-up-2 { animation-delay: .2s; }
+        .fade-up-3 { animation-delay: .3s; }
+        .fade-up-4 { animation-delay: .4s; }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .stats-strip { grid-template-columns: 1fr; }
+            .land-footer { flex-direction: column; text-align: center; }
+            .nav-links .btn-ghost { display: none; }
+            .preview-stat-row { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 400px) {
+            .hero-cta { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────────────── -->
+<nav class="land-nav" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html" aria-label="Appointly home">
+        <div class="nav-logo" aria-hidden="true">📅</div>
+        <span class="nav-name">Appointly</span>
+    </a>
+    <div class="nav-links">
+        <a href="#features" class="btn-ghost">Features</a>
+        <a href="#how" class="btn-ghost">How it works</a>
+        <a href="login.html" class="btn-ghost">Sign In</a>
+        <a href="signup.html" class="btn-accent">Get Started Free</a>
+    </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────────── -->
+<section class="hero" aria-labelledby="heroHeading">
+    <div class="hero-content">
+        <div class="hero-badge fade-up">
+            <i class="bi bi-stars" aria-hidden="true"></i> Simple. Fast. Reliable.
+        </div>
+        <h1 class="hero-title fade-up fade-up-1" id="heroHeading">
+            The smarter way to<br>manage <em>appointments</em>
+        </h1>
+        <p class="hero-sub fade-up fade-up-2">
+            Book, edit, and track all your client sessions in one place. 
+            No clutter. No confusion. Just a clean, fast booking system built for busy professionals.
+        </p>
+        <div class="hero-cta fade-up fade-up-3">
+            <a href="signup.html" class="btn-accent btn-accent-lg">
+                <i class="bi bi-person-plus me-2" aria-hidden="true"></i>Create Free Account
+            </a>
+            <a href="login.html" class="btn-ghost btn-ghost-lg">
+                <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Sign In
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Stats strip ─────────────────────────────────────────────────── -->
+<div class="stats-strip" role="region" aria-label="Key statistics">
+    <div>
+        <div class="strip-val">100%</div>
+        <div class="strip-label">Free to use</div>
+    </div>
+    <div>
+        <div class="strip-val">3</div>
+        <div class="strip-label">Service categories</div>
+    </div>
+    <div>
+        <div class="strip-val">0</div>
+        <div class="strip-label">Double bookings</div>
+    </div>
+</div>
+
+
+<section class="section" id="preview" aria-labelledby="previewHeading">
+    <div style="max-width:900px; margin:0 auto">
+        <div class="text-center mb-5">
+            <p class="section-label">Dashboard Preview</p>
+            <h2 class="section-title" id="previewHeading">Everything at a glance</h2>
+            <p class="section-sub mx-auto">Your full schedule, client list, and analytics — all in one clean dashboard.</p>
+        </div>
+
+        <div class="preview-wrap">
+            <div class="preview-bar">
+                <div class="dot" style="background:#f87171"></div>
+                <div class="dot" style="background:#fbbf24"></div>
+                <div class="dot" style="background:#4ade80"></div>
+                <span style="font-size:12px;color:var(--muted);margin-left:8px">localhost:3000/dashboard.html</span>
+            </div>
+            <div class="preview-body">
+                <div class="preview-stat-row">
+                    <div class="p-stat">
+                        <div class="p-stat-top" style="background:rgba(124,106,247,.15)"></div>
+                        <div class="p-stat-val">12</div>
+                        <div class="p-stat-lbl">Total</div>
+                    </div>
+                    <div class="p-stat">
+                        <div class="p-stat-top" style="background:rgba(86,211,160,.12)"></div>
+                        <div class="p-stat-val">3</div>
+                        <div class="p-stat-lbl">Today</div>
+                    </div>
+                    <div class="p-stat">
+                        <div class="p-stat-top" style="background:rgba(245,158,11,.12)"></div>
+                        <div class="p-stat-val">7</div>
+                        <div class="p-stat-lbl">This week</div>
+                    </div>
+                </div>
+                <div class="p-row">
+                    <div class="p-avatar" style="background:rgba(124,106,247,.2)"></div>
+                    <div><div class="p-name">Sarah Johnson</div><div class="p-meta">May 17 · 10:00</div></div>
+                    <span class="p-badge" style="background:rgba(124,106,247,.15);color:#a89df9">Consultation</span>
+                </div>
+                <div class="p-row">
+                    <div class="p-avatar" style="background:rgba(86,211,160,.15)"></div>
+                    <div><div class="p-name">James Miller</div><div class="p-meta">May 17 · 14:00</div></div>
+                    <span class="p-badge" style="background:rgba(86,211,160,.12);color:#56d3a0">Tech Support</span>
+                </div>
+                <div class="p-row">
+                    <div class="p-avatar" style="background:rgba(245,158,11,.15)"></div>
+                    <div><div class="p-name">Amara Osei</div><div class="p-meta">May 18 · 09:30</div></div>
+                    <span class="p-badge" style="background:rgba(245,158,11,.12);color:#fbbf24">Design Review</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Features ────────────────────────────────────────────────────── -->
+<section class="section" id="features" aria-labelledby="featuresHeading">
+    <div style="max-width:1100px; margin:0 auto">
+        <p class="section-label">Features</p>
+        <h2 class="section-title" id="featuresHeading">Everything you need</h2>
+        <p class="section-sub">Built with the tools professionals actually rely on — nothing extra, nothing missing.</p>
+
+        <div class="features-grid">
+            <div class="feat-card">
+                <div class="feat-icon fi-purple"><i class="bi bi-calendar-plus" aria-hidden="true"></i></div>
+                <div class="feat-title">One-click booking</div>
+                <div class="feat-desc">Book appointments in seconds with instant double-booking prevention. No conflicts, ever.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon fi-teal"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+                <div class="feat-title">Secure authentication</div>
+                <div class="feat-desc">Your data is protected with bcrypt password hashing and secure session management.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon fi-amber"><i class="bi bi-bar-chart" aria-hidden="true"></i></div>
+                <div class="feat-title">Live analytics</div>
+                <div class="feat-desc">Visual charts showing bookings by day, week, and service type. Know your busiest hours.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon fi-blue"><i class="bi bi-people" aria-hidden="true"></i></div>
+                <div class="feat-title">Client management</div>
+                <div class="feat-desc">See all unique clients, their full appointment history, and which services they prefer.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon fi-green"><i class="bi bi-pencil-square" aria-hidden="true"></i></div>
+                <div class="feat-title">Edit &amp; delete</div>
+                <div class="feat-desc">Change any appointment detail with instant validation. Remove old bookings in one click.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon fi-red"><i class="bi bi-phone" aria-hidden="true"></i></div>
+                <div class="feat-title">Fully responsive</div>
+                <div class="feat-desc">Works perfectly on any device — desktop, tablet, or mobile. Manage on the go.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── How it works ─────────────────────────────────────────────────── -->
+<section class="section" id="how" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="howHeading">
+    <div style="max-width:700px; margin:0 auto">
+        <p class="section-label">How it works</p>
+        <h2 class="section-title" id="howHeading">Up and running in minutes</h2>
+        <p class="section-sub">No setup complexity. No installation headaches. Just sign up and go.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num" aria-hidden="true">1</div>
+                <div>
+                    <div class="step-title">Create your free account</div>
+                    <div class="step-desc">Sign up with a username and password. No email required, no credit card, no trial period. Completely free.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num" aria-hidden="true">2</div>
+                <div>
+                    <div class="step-title">Book your first appointment</div>
+                    <div class="step-desc">Enter the client name, select a service, choose a date and time. The system validates everything and prevents double-bookings automatically.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num" aria-hidden="true">3</div>
+                <div>
+                    <div class="step-title">Manage from the dashboard</div>
+                    <div class="step-desc">Edit, delete, search, and filter appointments from one clean view. Check your analytics and client list any time.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="cta-section" aria-labelledby="ctaHeading">
+    <h2 class="cta-title" id="ctaHeading">Ready to get organised?</h2>
+    <p class="cta-sub">Join now and take control of your schedule in seconds.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="signup.html" class="btn-accent btn-accent-lg">
+            <i class="bi bi-person-plus me-2" aria-hidden="true"></i>Create Free Account
+        </a>
+        <a href="login.html" class="btn-ghost btn-ghost-lg">
+            Already have an account? Sign in
+        </a>
+    </div>
+</section>
+
+
+<footer class="land-footer" role="contentinfo">
+    <div class="footer-copy">&copy; 2025 Appointly. All rights reserved.</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="help.html">Help</a>
+    </nav>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // If already logged in, redirect to dashboard
+    fetch('/api/me').then(r => r.json()).then(d => {
+        if (d.loggedIn) window.location.replace('dashboard.html');
+    }).catch(() => {});
+
+    // Shrink navbar on scroll
+    window.addEventListener('scroll', () => {
+        document.querySelector('.land-nav').style.padding =
+            window.scrollY > 40 ? '12px 5%' : '18px 5%';
+    });
+</script>
+</body>
+</html>
